@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio | Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet">
+
+<style>
+/* ===== 基本 ===== */
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", sans-serif;
+  background: #f7f7f7;
+  color: #222;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== ヘッダー ===== */
+header {
+  padding: 24px 0;
+}
+
+.logo {
+  font-family: "Changa One", sans-serif;
+  font-size: 28px;
+  text-align: center;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.menu a {
+  font-size: 16px;
+  color: #444;
+}
+
+.menu a:hover {
+  color: #000;
+}
+
+/* ===== タイトル ===== */
+.page-title {
+  text-align: center;
+  font-family: "Changa One", sans-serif;
+  font-size: 56px;
+  margin: 80px 0 60px;
+}
+
+/* ===== Works ===== */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  margin-bottom: 100px;
+}
+
+.work-item {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.work-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+
+.work-item img {
+  width: 100%;
+  display: block;
+}
+
+.work-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.work-title {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.work-category {
+  font-size: 13px;
+  color: #777;
+  letter-spacing: .05em;
+}
+
+/* ===== フッター ===== */
+footer {
+  background: #eaeaea;
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <div class="logo">portfolio</div>
+  <nav class="menu">
+    <a href="../index.html">About</a>
+    <a href="index.html">Works</a>
+    <a href="../skills/index.html">Skills</a>
+    <a href="../contact/index.html">Contact</a>
+  </nav>
+</header>
+
+<h1 class="page-title">Works</h1>
+
+<main class="container">
+  <div class="works-grid">
+
+    <a href="cafe.html" class="work-item">
+      <img src="images/work1-thumb.jpg" alt="">
+      <div class="work-info">
+        <h3 class="work-title">WCBCafe WEBサイト</h3>
+        <p class="work-category">Web Design / UI Design</p>
+
+      </div>
+    </a>
+
+    <a href="youtien.html" class="work-item">
+      <img src="images/work2-thumb.jpg" alt="">
+      <div class="work-info">
+        <h3 class="work-title">保育園WEBサイト</h3>
+        <p class="work-category">Web Design / UI Design</p>
+      </div>
+    </a>
+
+    <a href="app.html" class="work-item">
+      <img src="images/work3-thumb.jpg" alt="">
+      <div class="work-info">
+        <h3 class="work-title">ハンドクリームポスター</h3>
+        <p class="work-category">Graphic Design /<br> Package Design</p>
+      </div>
+    </a>
+
+    <a href="logo.html" class="work-item">
+      <img src="images/work4-thumb.jpg" alt="">
+      <div class="work-info">
+        <h3 class="work-title">進級展ポスター</h3>
+        <p class="work-category">Web Design / UI Design</p>
+      </div>
+    </a>
+
+    <a href="banner.html" class="work-item">
+      <img src="images/work5-thumb.jpg" alt="">
+      <div class="work-info">
+        <h3 class="work-title">歯医者WEBサイト</h3>
+        <p class="work-category">Web Design / UI Design</p>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 ishisaka reira Portfolio
+</footer>
+
+</body>
+</html>

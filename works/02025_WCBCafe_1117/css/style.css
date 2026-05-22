@@ -1,0 +1,575 @@
+@charset "UTF-8";
+
+/* 共通部分
+------------------------------- */
+html {
+    font-size: 100%;
+    /*ブラウザの初期フォントサイズを基準にする*/
+}
+
+body {
+	font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, "sans-serif";
+    /*MacとiPhoneのブラウザのサファリは
+    フォントの初期設定が明朝体なので、ゴシック体
+    を指定した*/
+    
+    line-height: 1.7;
+    /*ページ全体の文字の行間を1.7倍開けた*/
+    
+    color: #432;
+    /*ページ全体の文字の色を指定した*/
+    }
+    
+a {
+    text-decoration: none;
+    /*ページ全体のリンクの文字下線を外した*/
+}
+
+/*1105ここ設定する
+---------------------------------------------*/
+img {
+    /*HTMLの画像サイズが大きくても、親要素のサイズを超えない設定*/
+    max-width: 100%;
+}
+
+/* レイアウト */
+.wrapper {
+    max-width: 1120px;
+    /* コンテンツの最大幅を1120pxに制限
+        max-widthとwidthの違い：
+        width: 1120px → 画面が狭くても必ず1120px（はみ出る可能性）
+        max-width: 1120px → 画面が1120px以下の時は画面幅に合わせる
+    */
+    
+    margin: auto;
+    /* 左右のマージンを自動調整（中央揃え）
+        margin: auto の仕組み：
+        左右の余白を自動で等分することで要素を中央に配置
+    */
+    
+    padding: 0 1.5rem;
+    /* 左右に1.5remの余白を追加
+        paddingとmarginの違い：
+        padding → 要素の内側の余白（背景色も適用される）
+    margin → 要素の外側の余白（背景色は適用されない） */
+}
+.align-center {
+    text-align: center;
+    /* テキストを中央揃えにする */
+}
+
+
+/* 見出し */
+.font-english {
+    font-family: 'Philosopher', sans-serif;
+    /* 英語フォントPhilosopherを使用 */
+    font-weight: normal;
+    /* 英語フォントPhilosopherの太さを標準にした */
+}
+
+.page-title, 
+.heading-large,
+.heading-medium {
+    font-size: 3rem;
+    /*初期フォント16pxの3倍の大きさ*/
+    text-align: center;
+    /*文字を中央揃えにした*/
+}
+
+.page-title {
+    margin-top: 2rem;
+    /*外余白の上を２文字分開けた*/
+    line-height: 1.4;
+    /*行間を1.4倍開けた*/
+}
+
+.heading-large {
+    margin-bottom: 1rem;
+    /*外余白の下を1文字分開けた*/
+}
+
+/* ボタン */
+.btn {
+    display: inline-block;
+    /*ブロック要素を横並びに変える*/
+    font-size: 1.5rem;
+    background-color: #0bd;
+    /*背景色の設定*/
+    color: #fff;
+    /*文字の色*/
+    border-radius: 8px;
+    /*ボックスの角丸*/
+    padding: 0.75rem 1.5rem;
+    /*ボックスの内余白の設定*/
+    transition: 0.5s;
+    /*0.5秒のアニメーションの効果*/
+}
+
+.btn:hover {
+    background-color: #0090aa;
+    /*ボタンにマウスが重なったときに背景色を変える*/
+    transform: translateY(-2px);
+    /*ホバー時にボタンの位置Y(縦方向)-2は上にずれる*/
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /*ボタンに影をつけた0は左右 2px下 4pxはボケ*/
+    /*rgbaはRGBでの色+aはアルファ透明度*/
+}
+
+/* iframe */
+iframe {
+    width: 100%;
+}
+/*コンタクトページのGoogleMapの表示部分の設定*/
+
+/* ヘッダー
+------------------------------- */
+.page-header {
+    padding-top: 0.5rem;
+}
+
+.logo {
+    width:210px;
+    /*ページ共通でロゴマークの大きさの調整*/
+}
+
+.main-nav {
+    display: flex;
+    /*縦に並んでいたメニュー部分を横に並ばせた*/
+    justify-content: center;
+    /*中央揃えの設定*/
+    list-style: none;
+    /*メニュー部分の順不同リストの・を消した*/
+    font-size: 1.5rem;
+    gap: 2.5rem;
+    /*メニュー部分の間隔を開けた*/
+}
+
+.main-nav a {
+    color: #432;
+    text-shadow: 0 3px 3px rgba(0, 0, 0, 0.2);
+}
+
+.main-nav a:hover {
+	display:block; /* transformが効かなくなるので、ホバー時にブロック要素とする */
+	color: #0bd; /* ホバー時の文字色を水色に変更 */
+	transition: .5s; /* 0.5秒のトランジション（変化）効果を設定 */
+	transform: translateY(-2px); /* ホバー時に要素を2px上に移動 */
+}
+
+/* ヘッダーカバー画像
+------------------------------- */
+.cover {
+    height: 800px;
+    /*.cover部分の高さ指定*/
+    
+    background-size: cover;
+    /*背景画像を縦横比率を守ったままボックス全体を覆う設定*/
+    
+    background-position: center bottom;
+    /*背景画像の表示位置を左右中央、下揃えの設定*/
+    
+}
+
+/*1105ここ設定する
+---------------------------------------------*/
+
+.sub-cover {
+    background-size: cover;
+    /*背景画像をボックス全体に覆うように表示*/
+    background-position: center bottom;
+    /*背景画像の表示位置の調整で左右中央、上下の下基準*/
+    height: 528px;
+    /*スマホの画面ようにヘッダーの高さの調整*/
+    margin-bottom: 4rem;
+}
+
+/* HOME
+------------------------------- */
+.cover-home {
+    background-image: url("../images/cover-home-s.webp");
+    /*トップページのヘッダー部分に背景画像を表示した*/
+}
+
+.about {
+    max-width: 736px;
+    /*.aboutの最大幅を736pxまでで制限*/
+    padding: 0 1.5rem;
+    /*.aboutの左右の内余白の設定*/
+    margin: 3rem auto 0;
+    /*.aboutの左右の外余白の上3文字、左右自動、下0の余白*/
+}
+
+.about p {
+    margin-bottom: 3rem;
+}
+
+
+
+/*1112ここを完成させる
+---------------------------------------------*/
+/* NEWS
+------------------------------- */
+
+.cover-news {
+    background-image: url(../news/images/cover-news-s.webp); /* ニュースページのカバー画像を設定 */
+}
+
+/* 記事部分 */
+.post {
+    margin-bottom: 3rem; /* 記事の下部に3remの余白を追加 */
+}
+.post-title {
+    font-weight: normal; /* フォントの太さを標準に設定 */
+    margin-bottom: 1.25rem; /* 下部に1.25remの余白を追加 */
+}
+.post-info {
+    display: flex; /* フレックスボックスレイアウトを使用 */
+    gap: 1rem; /* 子要素間に1remの間隔を設定 */
+    margin-bottom: 2rem; /* 下部に2remの余白を追加 */
+}
+.post-cat {
+    display: flex; /* フレックスボックスレイアウトを使用 */
+    gap: .5rem; /* 子要素間に0.5remの間隔を設定 */
+    list-style: none; /* リストの点や番号を削除 */
+}
+.post-cat a {
+    color: #432; /* リンクの文字色を暗い茶色に設定 */
+    background-color: #faf7f0; /* 背景色をベージュに設定 */
+    border-radius: 8px; /* 角を8pxの丸みを付ける */
+    font-size: .875rem; /* フォントサイズを0.875rem（約14px）に設定 */
+    padding: .5rem .75rem; /* 内側の余白を上下0.5rem、左右0.75remに設定 */
+}
+.post-cat a:hover {
+    background-color: #c9c2bc; /* ホバー時の背景色を薄い茶色に変更 */
+}
+.post-date {
+    font-size: .875rem; /* フォントサイズを0.875rem（約14px）に設定 */
+}
+.post-thumbnail {
+    border-radius: 16px; /* 角を16pxの丸みを付ける */
+    margin-bottom: 1.5rem; /* 下部に1.5remの余白を追加 */
+}
+.post p {
+    margin-bottom: 1.5rem; /* 段落の下部に1.5remの余白を追加 */
+    line-height: 2; /* 行間を文字の2倍に設定 */
+}
+
+/* サイドバー */
+.side-menu {
+    list-style: none; /* リストの点や番号を削除 */
+    text-align: center; /* テキストを中央揃えにする */
+    margin-bottom: 4rem; /* 下部に4remの余白を追加 */
+}
+.side-menu li {
+    border-bottom: 1px solid #c9c2bc; /* 各項目の下に1pxの実線の境界線を追加 */
+}
+.side-menu a {
+    color: #432; /* リンクの文字色を暗い茶色に設定 */
+    display: block; /* ブロック要素として表示（全幅でクリック可能） */
+    padding: 1rem; /* 内側に1remの余白を追加 */
+}
+.side-menu a:hover {
+    color: #0bd; /* ホバー時の文字色を水色に変更 */
+}
+
+
+
+
+/* MENU
+------------------------------- */
+/*1110ここおさらいする
+---------------------------------------------*/
+.cover-menu {
+    background-image: url(../menu/images/cover-menu-s.webp); /* lからｓに変えた　メニューページのカバー画像を設定 */
+}
+
+.grid {
+    display: grid;
+	/*レイアウト方法の1つのグリッドレイアウトの設定*/
+	/*display: gridは写真アルバムやタイルのような、きっちりマスに並べたレイアウトでです。*/
+	
+	gap: 2rem 1.5rem;
+	/*各アイテムとアイテムの間のスキマの設定　縦の間隔: 2rem　横の間隔: 1.5rem　タイルとタイルの目地のようなもの*/
+    /*各ボックスのスキマ(ギャップ)の間隔で1つ目が行間、2つ目が列間のスキマの調整*/
+	
+    grid-template-columns: repeat(1, 1fr);
+    /*各アイテムを2列作って、その2列の幅は同じにする設定
+	  repeat(2, 1fr) の 2 は「2回繰り返す（2列作る）」
+	  1fr　は「使える幅を均等に分ける」という意味です。*/
+    /*教科書では2列のレイアウトですが、アレンジしてスマホでは1列のレイアウトに変えた*/
+    text-align: center;
+}
+
+.item img {
+    border-radius: 16px;
+    /*各アイテムの画像を角丸にした*/
+}
+
+
+
+/*1112ここを完成させる
+---------------------------------------------*/
+
+/* CONTACT
+------------------------------- */
+
+.cover-contact {
+    background-image: url(../contact/images/cover-contact-s.webp); /* コンタクトページのカバー画像を設定 */
+}
+
+/* 店舗情報 */
+.location {
+    margin-bottom: 3.5rem; /* 下部に3.5remの余白を追加 */
+}
+.location-info {
+    margin-bottom: 2rem; /* 下部に2remの余白を追加 */
+}
+.location-info .info {
+    padding: 0; /* 内側余白を0に設定 */
+}
+
+/* お問い合わせ */
+.email {
+    max-width: 916px; /* 最大幅を916pxに制限 */
+    background-color: #faf7f0; /* 背景色をベージュに設定 */
+    border-radius: 48px; /* 角を48pxの丸みを付ける */
+    padding: 1.5rem 2.5rem 2.5rem; /* 内側の余白を上1.5rem、左右2.5rem、下2.5remに設定 */
+    margin: 0 auto 2rem; /* 上0、左右自動調整（中央揃え）、下2remの余白を設定 */
+}
+.email p {
+    margin: 1rem 0 2rem; /* 上1rem、左右0、下2remの余白を設定 */
+}
+
+/* SNS */
+.sns-item {
+    margin-bottom: 2rem; /* 下部に2remの余白を追加 */
+}
+.sns-item .heading-medium {
+    margin-bottom: .5rem; /* 下部に0.5remの余白を追加 */
+}
+.sns-youtube {
+    aspect-ratio: 16/9; /* YouTubeの一般的なアスペクト比16:9に設定 */
+}
+.sns-youtube iframe {
+    height: 100%; /* 高さを100%に設定 */
+}
+
+
+
+
+
+
+
+/* フッター
+------------------------------- */
+.page-footer {
+    background-image: url("../images/footer-s.webp");
+    background-size: cover;
+    /*背景画像を縦横比率を守ったままボックス全体を覆う設定*/
+    background-position: center;
+    /*背景画像の表示位置を左右中央揃えの設定*/
+    padding-top:12rem;
+}
+
+.info {
+    width: 100%;
+    max-width:544px;
+    margin: auto;
+    padding: 0 1.5rem;
+    border-spacing: 0;
+    /*テーブルのセルの間隔を外した*/
+}
+
+.info th,
+.info td {
+    border-bottom: 1px solid #c9c2bc;
+    /*テーブルの各セルの下に1pxの実線を設定*/
+}
+
+.info th {
+    text-align: left;
+    /*フッター内の表の表の見出しの文字を左揃え*/
+    font-weight: normal;
+    /*表の見出しは太文字になるので初期化した*/
+    padding: 1rem;
+}
+
+.info td {
+    padding: 1rem 0;
+}
+
+.copyright {
+    background-color: #432;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 6rem;
+    color: #fff;
+}
+
+/*　レスポンシブ　タブレット向け　(画面幅は600px以上1023px以下)
+------------------------------- */
+@media (min-width: 600px) and (max-width: 1023px) {
+    
+    .grid {
+    gap: 3rem 2rem;
+    /*各ボックスの隙間(ギャップ)の間隔で
+    1つ目が行間、2つ目が列間の調整*/
+    grid-template-columns: repeat(2, 1fr);
+    /*タブレット向けに商品のレイアウトは2列*/
+}
+}
+
+/* レスポンシブ　PC向け（画面幅1024px以上の場合に適用）
+------------------------------- */
+@media (min-width: 1024px) {
+    /* 見出し */
+    .page-title {
+        font-size: 5rem; /* ページタイトルのフォントサイズを5rem（約80px）に変更 */
+    }
+    .heading-large {
+        font-size: 4rem; /* 大見出しのフォントサイズを4rem（約64px）に変更 */
+    }
+    .post-title {
+        font-size: 2rem; /* 記事タイトルのフォントサイズを2rem（約32px）に変更 */
+    }
+
+    /* ヘッダー */
+    .page-header {
+        display: flex; /* フレックスボックスレイアウトを使用 */
+        justify-content: space-between; /* 子要素を両端に配置
+                                     space-betweenの仕組み：
+                                     最初の要素を左端、最後の要素を右端に配置
+                                     残りの要素は間に等間隔で配置される */
+        padding-top: 1.5rem; /* 上部の内側余白を1.5remに変更 */
+    }
+    .main-nav {
+        font-size: 2rem; /* ナビゲーションのフォントサイズを2rem（約32px）に変更 */
+    }
+
+    /* ヘッダーカバー画像 */
+    .sub-cover {
+        height: 400px; /* サブカバーの高さを400pxに変更 */
+        margin-bottom: 6rem; /* 下部の余白を6remに変更 */
+    }
+
+    /* HOME */
+    .cover-home {
+        background-image: url(../images/cover-home-l.webp); /* ホームページのカバー画像を大きいサイズに変更 */
+    }
+    .about {
+        margin: 4rem auto 0; /* 上部の余白を4remに変更 */
+    }
+
+	
+	
+/*1112ここを完成させる
+---------------------------------------------*/
+/* NEWSページのPC向けのレスポンシブ */
+
+    .cover-news {
+        background-image: url(../news/images/cover-news-l.webp); /* ニュースページのカバー画像を大きいサイズに変更 */
+    }
+    .news-contents {
+        display: flex; /* フレックスボックスレイアウトを使用 */
+        justify-content: space-between; /* 子要素を両端に配置 */
+    }
+    .post {
+        width: 70%; /* 記事エリアの幅を70%に設定
+                   %とpxの使い分け：
+                   % → 親要素に対する割合（レスポンシブ）
+                   px → 固定サイズ（画面サイズが変わっても同じサイズ）
+                   rem → ルート要素のフォントサイズに対する倍率 */
+    }
+    .sidebar {
+        width: 22%; /* サイドバーの幅を22%に設定 */
+    }
+    .sidebar .heading-medium {
+        line-height: 1; /* 行間を文字の1倍に設定 */
+        margin-bottom: 1rem; /* 下部に1remの余白を追加 */
+    }
+
+
+
+
+
+/* MENUページのPC向けのレスポンシブ */
+/*1110ここ設定する
+---------------------------------------------*/
+.grid {
+    gap: 3rem 2rem;
+    /*各ボックスの隙間(ギャップ)の間隔で
+    1つ目が行間、2つ目が列間の調整*/
+    grid-template-columns: repeat(3, 1fr);
+    /*PC向けに商品のレイアウトは3列*/
+}
+
+.cover-menu {
+    background-image: url("../menu/images/cover-menu-l.webp"); 
+    /*ヘッダーの背景画像をPC向けの画像に変えた*/
+}
+
+
+
+/*1112ここを完成させる
+---------------------------------------------*/
+/* CONTACTページのPC向けのレスポンシブ */
+
+    .cover-contact {
+        background-image: url(../contact/images/cover-contact-l.webp); /* コンタクトページのカバー画像を大きいサイズに変更 */
+    }
+    .location {
+        display: flex; /* フレックスボックスレイアウトを使用 */
+        gap: 2rem; /* 子要素間に2remの間隔を設定 */
+    }
+    .location-info {
+        width: 32%; /* 店舗情報エリアの幅を32%に設定 */
+    }
+    .location-info .info th {
+        padding-left: 2rem; /* 左側の内側余白を2remに変更 */
+    }
+    .location-map {
+        width: 64%; /* 地図エリアの幅を64%に設定 */
+    }
+    .email {
+        margin-bottom: 4rem; /* 下部の余白を4remに変更 */
+    }
+    .sns {
+        display: flex; /* フレックスボックスレイアウトを使用 */
+        align-items: flex-start; /* 子要素を上端に揃える
+                                   align-itemsの値（縦方向の配置）：
+                                   flex-start → 上揃え
+                                   center → 中央揃え
+                                   flex-end → 下揃え
+                                   stretch → 高さを揃える（デフォルト） */
+        gap: 2rem; /* 子要素間に2remの間隔を設定 */
+        margin-bottom: 0; /* 下部の余白を0に設定 */
+    }
+    .sns-item {
+        flex: 1; /* 子要素を等幅に配置
+                    flexプロパティの意味：
+                    flex: 1 → flex-grow: 1（残りスペースを等分）
+                    flex: 2 → 他のflex: 1の要素の2倍の幅を取る
+                    flex: none → 幅を固定（伸縮しない） */
+    }
+
+
+
+
+
+/* フッター */
+    .page-footer {
+        background-image: url(../images/footer-l.webp);
+        /* 他のページ共通のフッターの背景画像を大きいサイズに変更 */
+        padding-top:　12rem;
+        }
+    .info th {
+        padding-left: 2.5rem;
+    }
+
+}
+    
+    
+    
+    
+    
+    
